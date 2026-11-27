@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="本を持ち寄って交換する読書会 BRING SOME BOOKS。開催スケジュールと、持ち寄られた本のアーカイブ。">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body><title>BRING SOME BOOKS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Klee+One:wght@400;600&family=Zen+Old+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: one poster-like column on electric blue (same blue as the logo); schedule as a tour-date list; archive as cover cards with an archive-only view (#archive). Single committed look. */
+:root{
+  --blue:#3E15FF;
+  --blue-deep:#2C08D9;
+  --orange:#FF8228;
+  --yellow:#FFE500;
+  --white:#FFFFFF;
+  --green:#2DB34A;
+  --gray:#8C8AA8;
+  --line:rgba(255,255,255,.3);
+  --pink:#FFD6E5;
+  --forest:#16803C;
+  --sky:#DCD3FF;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-note:"Klee One","Zen Kaku Gothic New","Yu Gothic",serif;
+  --f-mincho:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--blue);color:var(--white);font-family:var(--f-body);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--blue)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lab{font-family:var(--f-display);font-weight:700;font-size:11px;letter-spacing:.14em}
+
+header .wrap{max-width:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:12px 20px}
+.logo{display:block;line-height:0}
+.logo img{display:block;width:clamp(160px,24vw,280px);max-width:100%;height:auto}
+.back{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.12em;text-decoration:none;border:1px solid var(--white);padding:8px 14px}
+.back:hover{background:var(--white);color:var(--blue)}
+
+.mast{font-family:var(--f-display);font-weight:900;font-size:clamp(80px,22vw,300px);line-height:.82;letter-spacing:-.04em;margin:0 0 40px;overflow:hidden}
+.mast span{display:block;white-space:nowrap;width:max-content}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+section{padding-block:40px 72px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-family:var(--f-display);font-weight:900;font-size:clamp(40px,8vw,88px);line-height:.9;letter-spacing:-.01em;margin:0}
+.sec-head .sub{font-size:13px;opacity:.85;width:100%}
+.sample{display:inline-block;font-family:var(--f-display);font-size:10px;font-weight:700;letter-spacing:.12em;border:1px solid var(--white);padding:1px 6px;margin-left:8px;vertical-align:middle;opacity:.8}
+.loading{font-family:var(--f-note);opacity:.8;padding-block:20px}
+
+/* schedule: tour-date list */
+.tour{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.tour li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 32px;padding:24px 32px;border:1.5px solid var(--white);border-radius:20px}
+.tour li.loading{display:block;border:0;padding:0}
+.tour .when{display:flex;align-items:baseline;gap:10px;min-width:0}
+.tour .md{font-family:var(--f-display);font-weight:900;font-size:clamp(44px,6.4vw,72px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tour .wd{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.06em}
+.tour .vol{display:block;color:var(--yellow);margin-bottom:6px}
+.tour .where{min-width:0}
+.tour .place{font-weight:700;font-size:clamp(17px,2vw,22px);line-height:1.4;display:block}
+.tour .time{font-size:14px;opacity:.85;display:block;margin-top:2px}
+.tour .st{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.12em;border:1px solid var(--white);padding:10px 18px;white-space:nowrap;display:inline-flex;gap:10px;align-items:center}
+.tour .st.open{background:var(--yellow);color:var(--blue);border-color:var(--yellow)}
+.tour .st::after{content:"→"}
+.tour .st{justify-self:end;align-self:start;margin-top:2px}
+.tour .where{text-align:right;margin-left:auto}
+/* SCHEDULE 欄だけ薄ピンク */
+#schedule{background:var(--pink);color:var(--blue);padding-block:56px 72px;margin-top:8px}
+#schedule .tour li{border-color:var(--blue)}
+#schedule .tour .time{opacity:1}
+/* REPORT 欄だけ緑 */
+#report-sec{background:var(--forest);color:var(--white);padding-block:56px 80px}
+#report-sec .rep-card .ph{background:rgba(0,0,0,.15)}
+/* ARCHIVE 欄だけ薄紫（--sky を切り替えて色を試せる） */
+/* --a-bg：欄の背景、--a-fg：文字と線（薄い色なら --blue、濃い色なら --white） */
+#archive-sec{--a-bg:#B4163A;--a-fg:#9CE79A;--a-head:#9CE79A;background:var(--a-bg);color:var(--a-fg);padding-block:56px 80px}
+#archive-sec .card{border-top-color:var(--a-fg)}
+#archive-sec .card-foot,#archive-sec .count{color:var(--a-fg)}
+#archive-sec #volBtns button,#archive-sec #q{color:var(--a-fg);border-color:var(--a-fg)}
+#archive-sec #volBtns button[aria-pressed="true"]{background:var(--a-fg);color:var(--a-bg)}
+#archive-sec #q::placeholder{color:currentColor;opacity:.6}
+#archive-sec .ficon{color:var(--a-fg)}
+#archive-sec .ficon svg{stroke:var(--a-fg)}
+#archive-sec .ficon:hover,#archive-sec .ficon[aria-expanded="true"]{border-color:var(--a-fg)}
+#archive-sec .ficon.on{background:var(--a-fg);color:var(--a-bg);border-color:var(--a-fg)}
+#archive-sec .ficon.on svg{stroke:var(--a-bg)}
+#archive-sec .more{border-color:var(--a-fg)}
+#archive-sec .more:hover{background:var(--a-fg);border-color:var(--a-fg);color:var(--a-bg)}
+#archive-sec .stage{background:rgba(0,0,0,.18)}
+#archive-sec .sec-head h2{color:var(--a-head,inherit)}
+/* 本の詳細も ARCHIVE と同じ配色（黒・白・赤） */
+#bookDlg{--d-bg:#DFE5E8;--d-fg:#000000;--d-acc:#4A5258;background:var(--d-bg);color:var(--d-fg);box-shadow:0 0 0 1px var(--d-acc)}
+#bookDlg::backdrop{background:rgba(0,0,0,.55)}
+#bookDlg{overflow-y:auto;overscroll-behavior:contain}
+html.lock,html.lock body{overflow:hidden}
+/* 記事はページの上に重ねて開き、中だけスクロール */
+#repDlg{border:0;padding:0;margin:0;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--blue);color:var(--white);overflow-y:auto;overscroll-behavior:contain}
+#repDlg::backdrop{background:var(--blue)}
+#repDlg .rep-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px))}
+#repDlg .rep-close{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--white);background:var(--blue);border:1px solid var(--white);padding:8px 12px;cursor:pointer}
+#repDlg .rep-close:hover{background:var(--white);color:var(--blue)}
+#repBody{padding-block:8px 64px}
+#bookDlg .close{background:var(--d-bg);color:var(--d-fg);border-color:var(--d-fg)}
+#bookDlg .stage{background:rgba(0,0,0,.07)}
+#bookDlg .tag,#bookDlg .evbox .lab{color:var(--d-acc)}
+#bookDlg dl{border-top-color:#000}
+#bookDlg .evbox dl{border:0}
+/* 詳細：見本に合わせた文字の太さと配色（構造はそのまま） */
+#bookDlg h3{font-weight:700;letter-spacing:.02em}
+#bookDlg .au{font-weight:500}
+#bookDlg .tag{font-family:var(--f-display);font-weight:500;font-size:12px;letter-spacing:.02em;color:#000}
+#bookDlg dt{font-family:var(--f-body);font-weight:500;color:#000;opacity:.6}
+#bookDlg dd{font-weight:700}
+#bookDlg .syn{font-weight:700;line-height:2.1}
+#bookDlg .evbox{border:1px solid #000;padding:22px 24px}
+#bookDlg .evbox .lab{font-family:var(--f-display);font-weight:500;font-size:12px;letter-spacing:.02em;color:#000}
+#bookDlg .card-note{margin-top:22px;background:transparent;color:#000;font-weight:500;border:1px solid #000;border-radius:16px;padding:16px 20px}
+#bookDlg .card-note .who{color:var(--d-acc)}
+#bookDlg .evbox{border-color:#000}
+#bookDlg .nav button{color:var(--d-fg);border-color:var(--d-fg)}
+#bookDlg .nav button:not(:disabled):hover{background:var(--d-fg);color:var(--d-bg)}
+#bookDlg :focus-visible{outline-color:var(--d-acc)}
+.tour a.st{text-decoration:none;transition:transform .15s}
+.tour a.st:hover{transform:translateX(4px)}
+.tour .st:not(.link)::after{content:none}
+.tour .st.soon::after,.tour .st.done::after{content:none}
+.tour li.past{opacity:.5}
+
+/* archive */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
+.ficon{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.12em;color:var(--yellow);margin-right:4px}
+.ficon svg{fill:none;stroke:var(--yellow);stroke-width:1.8;stroke-linejoin:round}
+.fwrap{position:relative}
+.filters .ficon{border:1px solid transparent;color:var(--yellow);padding:6px 10px;margin-right:0}
+.filters .ficon:hover,.filters .ficon[aria-expanded="true"],.filters .ficon.on{border-color:var(--yellow)}
+.filters .ficon.on{background:var(--yellow);color:var(--blue)}
+.filters .ficon.on svg{stroke:var(--blue)}
+.fgroup{display:flex;flex-direction:column;min-width:190px}
+.fhead{color:var(--yellow);padding:8px 12px 6px}
+.fmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:20;display:flex;gap:10px;max-height:70vh;overflow:auto;padding:6px;background:var(--blue-deep);border:1px solid var(--yellow);box-shadow:6px 8px 0 rgba(0,0,0,.25)}
+.filters .fmenu button{height:auto;border:0;text-align:left;font-family:var(--f-body);font-size:14px;letter-spacing:0;padding:9px 12px;color:var(--white);background:transparent}
+.filters .fmenu button:hover{background:rgba(255,255,255,.12)}
+.filters .fmenu button[aria-checked="true"]{background:var(--yellow);color:var(--blue)}
+.filters button,.filters input{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.08em;background:transparent;color:var(--white);border:1px solid var(--white);border-radius:0;padding:6px 14px;height:32px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--white);color:var(--blue)}
+.filters input{font-family:var(--f-body);letter-spacing:0;cursor:text;width:240px;max-width:100%}
+.filters input::placeholder{color:rgba(255,255,255,.6)}
+.note{font-size:12px;opacity:.75;margin:-14px 0 24px}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--white);padding:14px 0 0;cursor:pointer;min-width:0}
+.meta{display:flex;justify-content:space-between}
+.meta span:last-child{color:var(--yellow)}
+.stage{height:300px;display:grid;place-items:center;margin:14px 0 16px;background:var(--blue-deep);overflow:hidden}
+.stage img{height:240px;max-width:75%;object-fit:contain;box-shadow:6px 8px 0 rgba(0,0,0,.25);transition:transform .25s}
+.gen-book{width:160px;max-width:70%;aspect-ratio:160/228;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;border-left:7px solid rgba(0,0,0,.14);box-shadow:8px 10px 0 rgba(0,0,0,.22);transition:transform .25s;color:var(--blue)}
+.gen-book strong{font-weight:700;font-size:20px;line-height:1.35;letter-spacing:.02em}
+.gen-book small{font-size:10px}
+.gen-book.c0{background:var(--orange)}.gen-book.c1{background:var(--yellow)}.gen-book.c2{background:var(--white)}
+.gen-book.c3{background:var(--green);color:var(--white)}.gen-book.c4{background:var(--gray);color:var(--white)}
+.card:hover .stage img{transform:translateY(-6px)}
+.card:hover .gen-book{transform:translateY(-8px) rotate(-3deg)}
+.card h3{font-size:20px;line-height:1.4;margin:0 0 2px}
+.card .au{font-size:13px;margin:0;opacity:.8}
+.card .cm{font-family:var(--f-note);font-size:13px;line-height:1.7;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-foot{display:flex;justify-content:space-between;margin-top:14px;color:var(--yellow)}
+.empty{font-family:var(--f-note);opacity:.85;padding-block:40px;grid-column:1/-1}
+
+.more{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:44px;padding:20px 24px;border:1px solid var(--white);text-decoration:none;font-family:var(--f-display);font-weight:900;font-size:clamp(24px,3.4vw,40px);letter-spacing:-.02em;transition:background .2s,color .2s}
+.more span{font-family:var(--f-body);font-weight:500;font-size:13px;letter-spacing:0}
+.more:hover{background:var(--yellow);border-color:var(--yellow);color:var(--blue)}
+.count{margin-top:28px;color:var(--yellow)}
+
+dialog.book{border:0;padding:0;max-width:min(880px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 32px);background:var(--blue-deep);color:var(--white);box-shadow:0 0 0 1px var(--yellow)}
+dialog.book::backdrop{background:rgba(20,6,110,.72)}
+.bk{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:28px;padding:28px}
+.bk .close{position:absolute;top:10px;right:12px;font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--white);background:var(--blue-deep);border:1px solid var(--white);padding:6px 10px;cursor:pointer}
+.bk .stage{height:auto;aspect-ratio:3/4;margin:0;max-width:100%;background:var(--blue)}
+.bk .stage img{height:86%;max-width:80%}
+.credit{font-size:11px;opacity:.75;margin-top:8px;line-height:1.6}
+.bk .tag{color:var(--yellow)}
+.bk h3{font-size:clamp(22px,3vw,30px);margin:6px 0 2px;line-height:1.35;text-wrap:balance;padding-right:72px}
+.bk .au{font-size:15px}
+.bk dl{display:grid;grid-template-columns:7em 1fr;gap:6px 14px;margin:18px 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.bk dt{opacity:.7}
+.bk dd{margin:0;min-width:0}
+.bk .syn{margin:0;font-size:14px;line-height:1.9}
+.bk .card-note{margin-top:18px;background:var(--white);color:var(--blue);padding:14px 16px;font-family:var(--f-note);font-size:15px;line-height:1.8;white-space:pre-line}
+.bk .card-note .who{display:block;font-family:var(--f-body);font-weight:700;font-size:13px;margin-top:8px;white-space:normal}
+.evbox{margin-top:18px;border:1px solid var(--line);padding:14px 16px}
+.evbox .lab{color:var(--yellow);margin-bottom:8px}
+.evbox dl{margin:0;padding:0;border:0;display:grid;grid-template-columns:5em 1fr;gap:4px 14px;font-size:14px}
+.bk .nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.bk .nav button{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.08em;color:var(--white);background:none;border:1px solid var(--white);padding:7px 12px;cursor:pointer}
+.bk .nav button:disabled{opacity:.3;cursor:default}
+
+footer{padding-block:40px 56px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+footer .big{font-family:var(--f-display);font-weight:900;font-size:clamp(34px,9vw,110px);line-height:.85;letter-spacing:-.02em}
+footer a{text-decoration:none}
+.fnote{width:100%;font-size:11px;line-height:1.8;opacity:.65;margin:28px 0 0}
+
+[data-view="archive"] #archive-sec .home-only{display:none}
+/* MORE BOOKS で開くアーカイブも、画面全体で開いて中だけスクロール */
+#archDlg{border:0;padding:0;margin:0;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#B4163A;color:#9CE79A;overflow-y:auto;overscroll-behavior:contain}
+#archDlg::backdrop{background:#B4163A}
+#archDlg #archive-sec{padding-top:8px}
+#archDlg .rep-close{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.1em;color:#9CE79A;background:#B4163A;border:1px solid #9CE79A;padding:8px 12px;cursor:pointer}
+#archDlg .rep-close:hover{background:#9CE79A;color:#B4163A}
+#archDlg .rep-bar{display:flex;justify-content:space-between;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+[data-view="home"] .archive-only,[data-view="report"] .archive-only{display:none}
+[data-view="report"] .home-only,[data-view="report"] #archive-sec{display:none}
+[data-view="home"] .sub-only,[data-view="home"] .report-only,[data-view="archive"] .report-only{display:none}
+
+/* report list (home) */
+.rep-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}
+.rep-card{display:flex;flex-direction:column;text-decoration:none;min-width:0}
+.rep-card .ph{aspect-ratio:1/1;overflow:hidden;background:var(--blue-deep);margin:0 0 18px}
+.rep-card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.rep-card:hover .ph img{transform:scale(1.03)}
+.rep-card .cat{font-size:12px;opacity:.9}
+.rep-card h3{font-size:clamp(18px,1.7vw,22px);font-weight:500;line-height:1.65;margin:10px 0 12px}
+.rep-card:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.rep-card .ex,.rep-card .by{font-size:14px;line-height:1.8;margin:0 0 6px}
+.rep-card .dt{font-size:12px;text-align:right;margin-top:auto;padding-top:10px;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.rep-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}}
+@media (max-width:560px){.rep-list{grid-template-columns:1fr}}
+
+/* report article (magazine style) */
+#report-view{padding-block:24px 80px}
+.art-head{max-width:820px;margin:0 auto 32px}
+.art-head .k{color:var(--yellow);display:flex;gap:16px;flex-wrap:wrap}
+.art-head h1{font-family:var(--f-body);font-weight:700;font-size:clamp(28px,4.6vw,52px);line-height:1.35;letter-spacing:.01em;margin:14px 0 16px;text-wrap:balance}
+.art-head .credit{font-size:12px;opacity:.8}
+.art-hero{margin:0 0 40px}
+.art-hero img{width:100%;max-height:82vh;object-fit:cover;display:block}
+.art figcaption{font-size:12px;opacity:.8;margin-top:8px;line-height:1.7}
+.art-body{max-width:680px;margin:0 auto}
+.art-body .lede{font-size:clamp(16px,1.6vw,18px);font-weight:700;line-height:2;margin:0 0 36px}
+.art-body p{font-size:16px;line-height:2.1;margin:0 0 28px}
+.art-body h2{font-size:clamp(20px,2.4vw,26px);line-height:1.5;margin:56px 0 20px;display:flex;gap:12px;align-items:center}
+.art-body h2::before{content:"";width:12px;height:12px;background:var(--yellow);flex:none}
+.art-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:40px auto 44px;max-width:1000px}
+.art-pair img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.art-pair figcaption{grid-column:1/-1}
+.art-quote{margin:44px 0;padding:4px 0 4px 22px;border-left:4px solid var(--yellow);font-family:var(--f-note);font-size:clamp(20px,2.4vw,26px);line-height:1.7}
+.art-quote cite{display:block;font-family:var(--f-body);font-style:normal;font-size:13px;margin-top:8px;opacity:.85}
+.art-credits{max-width:1120px;margin:88px auto 0;padding-inline:52px}
+.cr-head{font-family:var(--f-mincho);font-weight:500;font-size:clamp(20px,2.2vw,26px);letter-spacing:.14em;margin:0 0 24px}
+.credits{margin:0;font-family:var(--f-mincho);font-weight:500;font-size:clamp(18px,1.9vw,24px);line-height:1.7;letter-spacing:.14em;color:var(--white);columns:2;column-gap:56px}
+.credits .cr{display:flex;align-items:baseline;gap:.8em;break-inside:avoid;padding:.45em 0;cursor:pointer}
+.credits .nm{flex:none;width:5.2em;color:var(--yellow);font-size:.68em;letter-spacing:.1em}
+.credits .tt{min-width:0}
+.credits .cr:hover .tt{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.credits .cr:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.art-next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px}
+.art-next a{text-decoration:none;border:1px solid var(--white);padding:12px 18px}
+.art-next a:hover{background:var(--white);color:var(--blue)}
+
+@media (max-width:760px){
+  .tour li{padding:18px 20px;gap:8px 16px;border-radius:16px}
+  .tour .st{grid-column:1/-1;justify-self:start;margin-top:0}
+  .art-pair{grid-template-columns:1fr}
+  .art-credits{margin-top:64px;padding-inline:0}
+  .credits{font-size:15px;letter-spacing:.06em;columns:2;column-gap:20px}
+  .credits .cr{flex-direction:column;gap:2px;padding:.5em 0}
+  .credits .nm{width:auto;font-size:.75em}
+  .tour .place{font-size:15px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+  .stage{height:220px}
+  .stage img{height:175px}
+  .gen-book{width:120px}
+  .gen-book strong{font-size:16px}
+  .card h3{font-size:16px}
+  .filters input{width:100%}
+  .fmenu{flex-direction:column;width:min(300px,calc(100vw - 32px))}
+  .bk{grid-template-columns:1fr;padding:22px 18px;gap:20px}
+  #bookDlg .bk{padding:24px 18px;gap:22px}
+  #bookDlg .evbox{padding:22px 20px}
+  .bk .stage{max-width:200px}
+}
+</style>
+
+<div id="app" data-view="home">
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="logo.png" alt="BRING SOME BOOKS" width="810" height="405"></a>
+    <a class="back sub-only" href="#top">← TOP</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="home-only">
+    <div class="wrap">
+      <h1 class="mast" id="mast" aria-label="BRING SOME BOOKS"><span>BRING</span><span>SOME</span><span>BOOKS</span></h1>
+    </div>
+
+    <section id="schedule">
+      <div class="wrap">
+        <div class="sec-head"><h2>SCHEDULE</h2><span class="sub" id="schedSub"></span></div>
+        <ul class="tour" id="sched"><li class="loading">開催情報を読み込んでいます…</li></ul>
+      </div>
+    </section>
+
+    <section id="report-sec" hidden>
+      <div class="wrap">
+        <div class="sec-head"><h2>REPORT</h2><span class="sub" id="repSub">イベントごとの記録。当日の様子と、持ち寄られた本をまとめています。</span></div>
+        <div class="rep-list" id="repList"></div>
+      </div>
+    </section>
+  </div>
+
+
+
+  <div id="archHome" hidden></div>
+  <section id="archive-sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>ARCHIVE</h2><span class="sub" id="archSub">これまでに持ち寄られた本。押すと本の詳細が開きます。</span></div>
+      <div class="filters archive-only" id="filters" role="group" aria-label="本の絞り込み">
+        <div class="fwrap"><button type="button" class="ficon" id="fbtn" aria-haspopup="true" aria-expanded="false" aria-controls="fmenu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>FILTER<span id="fcur"></span></button><div class="fmenu" id="fmenu" role="menu" aria-label="ジャンル・出版社で絞り込む" hidden></div></div>
+        <span id="volBtns" style="display:contents"></span>
+        <input id="q" type="search" placeholder="タイトル・著者・出版社・名前" aria-label="キーワードで探す" autocomplete="off">
+      </div>
+      <div class="cards" id="cards"><p class="empty">本棚を読み込んでいます…</p></div>
+      <a class="more home-only" id="more" href="#archive" hidden>MORE BOOKS<span id="moreCount"></span></a>
+      <div class="count lab archive-only" id="count" aria-live="polite"></div>
+    </div>
+  </section>
+  <dialog id="repDlg" aria-label="イベントレポート"><div class="rep-bar"><a class="logo" href="#top"><img src="logo.png" alt="BRING SOME BOOKS" width="810" height="405"></a><button type="button" class="rep-close" id="repClose">← TOP</button></div><div class="wrap" id="repBody"></div></dialog>
+  <dialog id="archDlg" aria-label="アーカイブ"><div class="rep-bar"><span></span><button type="button" class="rep-close" id="archClose">← TOP</button></div><div id="archSlot"></div></dialog>
+  <dialog class="book" id="bookDlg" aria-labelledby="bkTitle"></dialog>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">BRING<br>SOME<br>BOOKS</div>
+    <a class="lab" href="#top">BACK TO TOP ↑</a>
+    <p class="fnote">本の表紙は、著作権の保護期間が終わったものと、出版社が紹介目的での利用を認めているもの（版元ドットコム・openBD で「書影利用可」のもの）だけを載せています。それ以外の本は、このサイトで作ったイメージ表紙です。</p>
+  </div>
+</footer>
+</div>
+
+<script>
+const PREVIEW=6; // トップに並べる冊数
+const WD=["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return {y,m,d,wd:WD[new Date(y,m-1,d).getDay()]}};
+const STATUS={open:"受付中",soon:"近日公開",done:"終了"};
+const pad=(n,l=2)=>String(n).padStart(l,"0");
+// 検索用にそろえる：全角半角・大文字小文字・カタカナ→ひらがな・空白や記号を無視
+// かな→ローマ字（入力途中の「いs」なども拾うため）。ヘボン式と訓令式の両方を作る
+const KANA=(()=>{const m={},rows="あa いi うu えe おo かka きki くku けke こko がga ぎgi ぐgu げge ごgo さsa しshi すsu せse そso ざza じji ずzu ぜze ぞzo たta ちchi つtsu てte とto だda ぢji づzu でde どdo なna にni ぬnu ねne のno はha ひhi ふfu へhe ほho ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa をwo んn ゔvu ぁa ぃi ぅu ぇe ぉo ゃya ゅyu ょyo ゎwa".split(" ");rows.forEach(r=>m[r[0]]=r.slice(1));return m})();
+const KUN={"し":"si","じ":"zi","ち":"ti","つ":"tu","ふ":"hu","ぢ":"zi","づ":"zu"};
+function toRoma(s,kun){
+  let out="",dbl=false;
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(c==="っ"){dbl=true;continue}
+    let r=(kun&&KUN[c])||KANA[c];
+    if(r===undefined){out+=c;dbl=false;continue}
+    const n=s[i+1];
+    if(n&&"ゃゅょ".includes(n)&&r.endsWith("i")&&r.length>1){const v=KANA[n].slice(1);r=(!kun&&/^(shi|chi|ji)$/.test(r))?r.slice(0,-1)+v:r.slice(0,-1)+"y"+v;i++}
+    else if(n&&"ぁぃぅぇぉ".includes(n)&&r.length>1){r=r.slice(0,-1)+KANA[n];i++}
+    if(dbl&&/^[a-z]/.test(r)&&!/^[aiueon]/.test(r))r=r[0]+r;
+    dbl=false; out+=r;
+  }
+  return out.replace(/n+/g,"n");
+}
+const norm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s・･=＝\-‐―ー~〜.,、。「」『』()（）!?！？]/g,"");
+function sampleBadge(){}
+
+const app=document.getElementById("app");
+const lockSync=()=>document.documentElement.classList.toggle("lock",[...document.querySelectorAll("dialog")].some(d=>d.open));
+function applyView(){
+  const h=location.hash;
+  const v=h==="#archive"?"archive":"home";
+  app.dataset.view=v;
+  const ad=document.getElementById("archDlg");
+  if(v==="archive"){
+    if(!ad.open){document.getElementById("archSlot").append(document.getElementById("archive-sec"));try{ad.showModal()}catch(e){ad.setAttribute("open","")}ad.scrollTop=0;document.getElementById("archClose").focus()}
+  }else if(ad.open)ad.close();
+  lockSync();
+  if(window.renderArchive)window.renderArchive();
+  const rd=document.getElementById("repDlg");
+  if(h.startsWith("#report-")){if(window.renderReport)window.renderReport(h.slice(8))}
+  else if(rd&&rd.open)rd.close();
+  if(v==="home")fitMast();
+}
+addEventListener("hashchange",applyView);
+(function(){
+  const ad=document.getElementById("archDlg");
+  document.getElementById("archClose").onclick=()=>ad.close();
+  ad.addEventListener("close",()=>{
+    document.getElementById("archHome").after(document.getElementById("archive-sec"));
+    if(location.hash==="#archive"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+    app.dataset.view="home"; lockSync();
+    if(window.renderArchive)window.renderArchive();
+    fitMast();
+  });
+})();
+
+const mast=document.getElementById("mast");
+function fitMast(){
+  if(!mast||!mast.offsetParent)return;
+  mast.style.fontSize=""; const base=parseFloat(getComputedStyle(mast).fontSize);
+  const w=Math.max(...[...mast.children].map(s=>s.getBoundingClientRect().width));
+  if(w>0)mast.style.fontSize=Math.floor(base*mast.clientWidth/w*0.99)+"px";
+}
+addEventListener("resize",fitMast);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitMast);
+applyView();
+
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(start).catch(()=>{
+  document.getElementById("sched").replaceChildren(el("li","loading","開催情報を読み込めませんでした。ページを開き直してください。"));
+  document.getElementById("cards").replaceChildren(el("p","empty","アーカイブを読み込めませんでした。ページを開き直してください。"));
+});
+
+function start(DATA){
+  const EVENTS=DATA.events||[], BOOKS=DATA.books||[], REPORTS=DATA.reports||[];
+
+  // schedule (tour-date list)
+  const ul=document.getElementById("sched"); ul.replaceChildren();
+  sampleBadge(document.getElementById("schedSub"),EVENTS);
+  EVENTS.forEach(e=>{
+    const p=parse(e.date), li=el("li",e.status==="done"?"past":"");
+    const w=el("div");
+    const wh=el("div","when"); wh.append(el("span","md",p.m+"."+p.d)); wh.append(el("span","wd",p.wd.charAt(0)+p.wd.slice(1).toLowerCase())); w.append(wh); li.append(w);
+    const wr=el("div","where"); wr.append(el("span","place",e.place||"会場未定")); if(e.time)wr.append(el("span","time",e.time)); li.append(wr);
+    ul.append(li);
+  });
+
+
+  // archive
+  sampleBadge(document.getElementById("archSub"),BOOKS);
+  BOOKS.forEach((b,i)=>{b.color=i%5; b.num=pad(i+1,3); b.genre=b.genre||"その他"; b.publisher=b.publisher||"その他"; b._k=norm([b.title,b.yomi,b.author,b.by,b.genre,b.publisher].join(" ")); b._rh=toRoma(b._k,false); b._rk=toRoma(b._k,true)});
+  // ページを開くたびに並び順をシャッフル
+  for(let i=BOOKS.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[BOOKS[i],BOOKS[j]]=[BOOKS[j],BOOKS[i]]}
+  const cards=document.getElementById("cards"), volBtns=document.getElementById("volBtns"), q=document.getElementById("q");
+  const more=document.getElementById("more"), count=document.getElementById("count"), dlg=document.getElementById("bookDlg");
+  const st={vol:"ALL",genre:"ALL",publisher:"ALL",q:""}; let list=[], openI=-1, dlgList=[];
+  const evOf=v=>EVENTS.find(e=>e.vol===v);
+  const evLabel=v=>{const e=evOf(v);if(!e)return "その他";const p=parse(e.date);return p.m+"."+p.d+" "+p.wd.charAt(0)+p.wd.slice(1).toLowerCase()};
+
+  ["ALL",...[...new Set(BOOKS.map(b=>b.vol))].sort()].forEach(v=>{
+    const b=el("button",null,v==="ALL"?"ALL":evLabel(v)); b.type="button";
+    b.setAttribute("aria-pressed",v===st.vol);
+    b.onclick=()=>{st.vol=v;volBtns.querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",c===b));renderArchive()};
+    volBtns.append(b);
+  });
+
+  // FILTER ボタン → ジャンルのメニュー
+  const fbtn=document.getElementById("fbtn"), fmenu=document.getElementById("fmenu"), fcur=document.getElementById("fcur");
+  const openMenu=()=>{fmenu.hidden=false;fbtn.setAttribute("aria-expanded","true");const c=fmenu.querySelector('[aria-checked="true"]');if(c)c.focus()};
+  const closeMenu=()=>{fmenu.hidden=true;fbtn.setAttribute("aria-expanded","false")};
+  const uniq=k=>[...new Set(BOOKS.map(b=>b[k]))].sort((a,b)=>(a==="その他")-(b==="その他")||a.localeCompare(b,"ja"));
+  const groups=[["genre","ジャンル",uniq("genre")],["publisher","出版社",uniq("publisher")]];
+  const updFcur=()=>{const sel=groups.map(([k])=>st[k]).filter(v=>v!=="ALL");fcur.textContent=sel.length?"："+sel.join("・"):"";fbtn.classList.toggle("on",sel.length>0)};
+  groups.forEach(([k,label,vals])=>{
+    const g=el("div","fgroup"); g.setAttribute("role","group"); g.setAttribute("aria-label",label);
+    g.append(el("div","fhead lab",label));
+    ["ALL",...vals].forEach(v=>{
+      const b=el("button",null,v==="ALL"?"すべて":v); b.type="button"; b.setAttribute("role","menuitemradio");
+      b.setAttribute("aria-checked",v===st[k]);
+      b.onclick=()=>{st[k]=v; g.querySelectorAll("button").forEach(c=>c.setAttribute("aria-checked",c===b)); updFcur(); closeMenu(); fbtn.focus(); renderArchive()};
+      g.append(b);
+    });
+    fmenu.append(g);
+  });
+  fbtn.onclick=e=>{e.stopPropagation(); fmenu.hidden?openMenu():closeMenu()};
+  document.addEventListener("click",e=>{if(!fmenu.hidden&&!fmenu.contains(e.target))closeMenu()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!fmenu.hidden){closeMenu();fbtn.focus()}});
+  q.oninput=()=>{st.q=norm(q.value);st.qh=toRoma(st.q,false);st.qk=toRoma(st.q,true);renderArchive()};
+
+  function coverNode(b){
+    if(b.cover){const im=el("img");im.src=b.cover;im.alt="『"+b.title+"』の表紙";im.loading="lazy";return im}
+    const g=el("div","gen-book c"+b.color); g.append(el("small",null,"イメージ表紙")); g.append(el("strong",null,b.title)); g.append(el("small",null,b.author||""));
+    return g;
+  }
+
+  function renderArchive(){
+    const isArchive=app.dataset.view==="archive";
+    const all=BOOKS.filter(b=>(st.vol==="ALL"||b.vol===st.vol)&&(st.genre==="ALL"||b.genre===st.genre)&&(st.publisher==="ALL"||b.publisher===st.publisher)&&(!st.q||b._k.includes(st.q)||[b._rh,b._rk].some(t=>t.includes(st.qh)||t.includes(st.qk))));
+    list=isArchive?all:BOOKS.slice(0,PREVIEW);
+    cards.replaceChildren();
+    if(!BOOKS.length)cards.append(el("p","empty","まだ本がありません。最初の交換会のあとに並びはじめます。"));
+    else if(!list.length)cards.append(el("p","empty","条件に合う本が見つかりませんでした。"));
+    list.forEach((b,i)=>cards.append(makeCard(b,i,list)));
+    more.hidden=BOOKS.length<=PREVIEW;
+    document.getElementById("moreCount").textContent="もっと見る（全"+BOOKS.length+"冊）→";
+    count.textContent=pad(all.length)+" BOOKS / "+(st.vol==="ALL"?"ALL":evLabel(st.vol))+(st.genre==="ALL"?"":" / "+st.genre)+(st.publisher==="ALL"?"":" / "+st.publisher);
+  }
+  window.renderArchive=renderArchive;
+
+  function makeCard(b,i,arr){
+    const c=el("button","card"); c.type="button"; c.setAttribute("aria-haspopup","dialog");
+    const s=el("div","stage"); s.append(coverNode(b)); c.append(s);
+    c.append(el("h3",null,b.title)); if(b.author)c.append(el("p","au",b.author));
+    if(b.card)c.append(el("p","cm",b.card));
+    const f=el("div","card-foot lab"); f.append(el("span",null,"ABOUT THIS BOOK")); f.append(el("span",null,"↗")); c.append(f);
+    c.onclick=()=>openBook(i,arr);
+    return c;
+  }
+
+  // REPORT：トップの一覧
+  const evDate=e=>{const p=parse(e.date);return p.y+"."+p.m+"."+p.d+" "+p.wd.charAt(0)+p.wd.slice(1).toLowerCase()};
+  const repSec=document.getElementById("report-sec"), repList=document.getElementById("repList");
+  if(REPORTS.length){
+    repSec.hidden=false; sampleBadge(document.getElementById("repSub"),REPORTS);
+    REPORTS.forEach(r=>{
+      const ev=evOf(r.vol), a=el("a","rep-card"); a.href="#report-"+r.id;
+      a.onclick=e=>{if(location.hash==="#report-"+r.id){e.preventDefault();window.renderReport(r.id)}};
+      if(r.cover){const ph=el("div","ph"),im=el("img");im.src=r.cover;im.alt="";im.loading="lazy";ph.append(im);a.append(ph)}
+      a.append(el("div","cat",r.category||"イベントレポート"));
+      a.append(el("h3",null,r.title));
+      if(r.excerpt)a.append(el("p","ex",r.excerpt));
+      if(r.author)a.append(el("p","by","執筆："+r.author));
+      if(ev){const p=parse(ev.date);a.append(el("div","dt",p.y+"年 "+p.m+"月 "+p.d+"日"))}
+      repList.append(a);
+    });
+  }
+
+  // REPORT：記事ページ
+  function renderReport(id){
+    const body=document.getElementById("repBody"); body.replaceChildren();
+    const r=REPORTS.find(x=>x.id===id);
+    if(!r){body.append(el("p","empty","このレポートは見つかりませんでした。"));return}
+    const ev=evOf(r.vol);
+    const head=el("header","art-head"), k=el("div","k lab");
+    k.append(el("span",null,r.kicker||"REPORT")); if(ev)k.append(el("span",null,evDate(ev)));
+    head.append(k); head.append(el("h1",null,r.title));
+    const meta=[r.credit,ev?ev.place:""].filter(Boolean).join("　／　"); if(meta)head.append(el("div","credit",meta));
+    body.append(head);
+    const fig=(src,alt,cls)=>{const f=el("figure",cls),im=el("img");im.src=src;im.alt=alt||"";im.loading="lazy";f.append(im);return f};
+    if(r.cover){const f=fig(r.cover,r.coverCap,"art-hero art"); f.style.margin="0 0 40px"; if(r.coverCap)f.append(el("figcaption",null,r.coverCap)); body.append(f)}
+    const main=el("div","art-body"); if(r.lede)main.append(el("p","lede",r.lede));
+    const flush=()=>{if(main.childNodes.length){body.append(main.cloneNode(false));}};
+    let cur=main; body.append(cur);
+    (r.blocks||[]).forEach(b=>{
+      if(b.t==="p")cur.append(el("p",null,b.x));
+      else if(b.t==="h")cur.append(el("h2",null,b.x));
+      else if(b.t==="quote"){const q=el("blockquote","art-quote",b.x);if(b.by)q.append(el("cite",null,"— "+b.by));cur.append(q)}
+      else if(b.t==="img"){const f=fig(b.src,b.alt,"art");if(b.cap)f.append(el("figcaption",null,b.cap));cur.append(f)}
+      else if(b.t==="pair"){const f=el("figure","art-pair art");(b.imgs||[]).forEach(([src,alt])=>{const im=el("img");im.src=src;im.alt=alt||"";im.loading="lazy";f.append(im)});if(b.cap)f.append(el("figcaption",null,b.cap));body.append(f);cur=el("div","art-body");body.append(cur)}
+    });
+    const bks=BOOKS.filter(b=>b.vol===r.vol);
+    if(bks.length){
+      const sorted=[...bks].sort((a,b)=>(a.by||"").localeCompare(b.by||"","ja"));
+      const sec=el("section","art-credits"); sec.setAttribute("aria-label","この日に持ち寄られた本");
+      sec.append(el("h2","cr-head","この日に持ち寄られた本"));
+      const p=el("div","credits");
+      sorted.forEach((b,i)=>{
+        const s=el("span","cr"); s.setAttribute("role","button"); s.tabIndex=0;
+        s.append(el("span","nm",b.by||"")); s.append(el("span","tt","『"+b.title+"』"));
+        s.setAttribute("aria-label",(b.by||"")+"『"+b.title+"』の詳細を開く");
+        s.onclick=()=>openBook(i,sorted);
+        s.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openBook(i,sorted)}};
+        p.append(s);
+      });
+      sec.append(p); body.append(sec);
+    }
+    const nx=el("div","art-next"); const t=el("a","lab","← TOP"); t.href="#top"; const ar=el("a","lab","ARCHIVE →"); ar.href="#archive"; nx.append(t,ar); body.append(nx);
+  }
+  const repDlg=document.getElementById("repDlg");
+  const updLock=lockSync;
+  window.renderReport=id=>{
+    renderReport(id);
+    if(!repDlg.open){try{repDlg.showModal()}catch(e){repDlg.setAttribute("open","")}}
+    repDlg.scrollTop=0; updLock(); document.getElementById("repClose").focus();
+  };
+  document.getElementById("repClose").onclick=()=>repDlg.close();
+  repDlg.addEventListener("click",e=>{if(e.target===repDlg)repDlg.close()});
+  repDlg.addEventListener("close",()=>{updLock();if(location.hash.startsWith("#report-")){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}});
+  if(location.hash.startsWith("#report-"))window.renderReport(location.hash.slice(8));
+
+  function openBook(i,arr){
+    if(arr)dlgList=arr; openI=i; const b=dlgList[i];
+    dlg.replaceChildren();
+    const wrap=el("div","bk");
+    const x=el("button","close","CLOSE ×"); x.type="button"; x.onclick=()=>dlg.close(); wrap.append(x);
+    const left=el("div"); const s=el("div","stage"); s.append(coverNode(b)); left.append(s);
+    left.append(el("p","credit",b.cover?(b.coverCredit||""):"イメージ表紙（実際の表紙ではありません）"));
+    wrap.append(left);
+    const r=el("div");
+    if(b.genre&&b.genre!=="その他")r.append(el("div","tag lab",b.genre));
+    const h=el("h3",null,"『"+b.title+"』"); h.id="bkTitle"; r.append(h);
+    if(b.author)r.append(el("div","au",b.author));
+    const dl=el("dl");
+    [["出版社",b.publisher!=="その他"?b.publisher:""],["初めて出た年",b.year?b.year+"年":""],["初めて出た本",b.first]]
+      .filter(([,v])=>v).forEach(([k,v])=>{dl.append(el("dt",null,k));dl.append(el("dd",null,v))});
+    if(dl.children.length)r.append(dl);
+    if(b.syn)r.append(el("p","syn",b.syn));
+    if(b.card){const cd=el("div","card-note","「"+b.card+"」"); cd.style.setProperty("--pastel",["#FFE1EA","#FFF3BF","#DDF4DF","#DDE8FF","#EDE2FF"][b.color%5]); cd.append(el("span","who","— "+b.by)); r.append(cd)}
+    // 持ち寄られたイベントと投稿者
+    const ev=evOf(b.vol), box=el("div","evbox");
+    box.append(el("div","lab","EVENT"));
+    const edl=el("dl");
+    const evRows=[["投稿者",b.by]];
+    if(ev){const p=parse(ev.date);evRows.push(["開催日",p.y+"年"+p.m+"月"+p.d+"日（"+"日月火水木金土"[WD.indexOf(p.wd)]+"）"],["時間",ev.time],["会場",ev.place])}
+    evRows.filter(([,v])=>v).forEach(([k,v])=>{edl.append(el("dt",null,k));edl.append(el("dd",null,v))});
+    box.append(edl); r.append(box);
+    const nav=el("div","nav");
+    const pv=el("button",null,"← 前の本"); pv.type="button"; pv.disabled=i===0; pv.onclick=()=>openBook(i-1);
+    const nx=el("button",null,"次の本 →"); nx.type="button"; nx.disabled=i===dlgList.length-1; nx.onclick=()=>openBook(i+1);
+    nav.append(pv,nx); r.append(nav);
+    wrap.append(r); dlg.append(wrap);
+    if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}
+    document.documentElement.classList.add("lock"); dlg.scrollTop=0;
+    x.focus();
+  }
+  dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+  dlg.addEventListener("close",lockSync);
+  more.onclick=e=>{if(location.hash==="#archive"){e.preventDefault();applyView()}};
+  dlg.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"&&openI<dlgList.length-1)openBook(openI+1);
+    if(e.key==="ArrowLeft"&&openI>0)openBook(openI-1);
+  });
+  renderArchive();
+  fitMast();
+}
+</script>
+
+</body>
+</html>
