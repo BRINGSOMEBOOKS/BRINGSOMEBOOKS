@@ -79,6 +79,9 @@ section{padding-block:40px 72px}
 #schedule{background:var(--pink);color:var(--blue);padding-block:56px 72px;margin-top:8px}
 #schedule .tour li{border-color:var(--blue)}
 #schedule .tour .time{opacity:1}
+.ttl-row{display:flex;align-items:flex-end;gap:clamp(10px,1.6vw,20px)}
+.mascot{height:clamp(64px,9vw,118px);width:auto;margin-bottom:-.3em}
+.mascot.flip{transform:scaleX(-1)}
 /* REPORT 欄だけ緑 */
 #report-sec{background:var(--forest);color:var(--white);padding-block:56px 80px}
 #report-sec .rep-card .ph{background:rgba(0,0,0,.15)}
@@ -324,14 +327,14 @@ footer a{text-decoration:none}
 
     <section id="schedule">
       <div class="wrap">
-        <div class="sec-head"><h2>SCHEDULE</h2><span class="sub" id="schedSub"></span></div>
+        <div class="sec-head"><div class="ttl-row"><h2>SCHEDULE</h2><img class="mascot" src="mascot.png" alt="" width="194" height="251"></div><span class="sub" id="schedSub"></span></div>
         <ul class="tour" id="sched"><li class="loading">開催情報を読み込んでいます…</li></ul>
       </div>
     </section>
 
     <section id="report-sec" hidden>
       <div class="wrap">
-        <div class="sec-head"><h2>REPORT</h2><span class="sub" id="repSub">イベントごとの記録。当日の様子と、持ち寄られた本をまとめています。</span></div>
+        <div class="sec-head"><div class="ttl-row"><h2>REPORT</h2><img class="mascot" src="mascot2.png" alt="" width="333" height="309"></div><span class="sub" id="repSub">イベントごとの記録。当日の様子と、持ち寄られた本をまとめています。</span></div>
         <div class="soon" id="repSoon" hidden>Coming soon<p>当日の様子は、開催のあとにレポートします。</p></div>
         <div class="rep-list" id="repList"></div>
       </div>
@@ -343,7 +346,7 @@ footer a{text-decoration:none}
   <div id="archHome" hidden></div>
   <section id="archive-sec">
     <div class="wrap">
-      <div class="sec-head"><h2>ARCHIVE</h2><span class="sub" id="archSub">これまでに持ち寄られた本。押すと本の詳細が開きます。</span></div>
+      <div class="sec-head"><div class="ttl-row"><h2>ARCHIVE</h2><img class="mascot" src="mascot3.png" alt="" width="256" height="290"></div><span class="sub" id="archSub">これまでに持ち寄られた本。押すと本の詳細が開きます。</span></div>
       <div class="soon" id="archSoon" hidden>Coming soon<p>交換会で持ち寄られた本は、開催のあとにここに並びます。</p></div>
       <div class="filters archive-only" id="filters" role="group" aria-label="本の絞り込み">
         <div class="fwrap"><button type="button" class="ficon" id="fbtn" aria-haspopup="true" aria-expanded="false" aria-controls="fmenu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>FILTER<span id="fcur"></span></button><div class="fmenu" id="fmenu" role="menu" aria-label="ジャンル・出版社で絞り込む" hidden></div></div>
