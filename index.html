@@ -227,6 +227,11 @@ footer a{text-decoration:none}
 .soon p{font-family:var(--f-body);font-weight:700;font-size:14px;letter-spacing:.02em;line-height:1.8;margin:14px 0 0;color:var(--white)}
 #report-sec{--soon:var(--yellow)}
 #archive-sec{--soon:var(--white)}
+.form-cta-wrap{padding-bottom:28px}
+.form-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 28px;background:var(--yellow);color:var(--blue);border:1.5px solid var(--yellow);border-radius:20px;text-decoration:none;font-weight:700;font-size:clamp(17px,2.2vw,24px);line-height:1.4;transition:background .2s,color .2s}
+.form-cta .arw{font-family:var(--f-display);font-weight:900;font-size:1.3em;transition:transform .15s}
+.form-cta:hover{background:var(--blue);color:var(--yellow)}
+.form-cta:hover .arw{transform:translateX(4px)}
 .fnote{width:100%;font-size:11px;line-height:1.8;opacity:.65;margin:28px 0 0}
 
 [data-view="archive"] #archive-sec .home-only{display:none}
@@ -323,6 +328,10 @@ footer a{text-decoration:none}
   <div class="home-only">
     <div class="wrap">
       <h1 class="mast" id="mast" aria-label="BRING SOME BOOKS"><span>BRING</span><span>SOME</span><span>BOOKS</span></h1>
+    </div>
+
+    <div class="wrap form-cta-wrap">
+      <a class="form-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSejjq__maVv33JwjjLwd1Z_W_zotsksZzchVRse9Q3h10mdug/viewform?usp=header" target="_blank" rel="noopener">参加者事前確認フォーム<span class="arw" aria-hidden="true">→</span></a>
     </div>
 
     <section id="schedule">
