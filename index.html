@@ -61,9 +61,9 @@ section{padding-block:40px 72px}
 
 /* schedule: tour-date list */
 .tour{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
-.tour li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 32px;padding:24px 32px;border:1.5px solid var(--white);border-radius:20px}
+.tour li{display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:12px 32px;padding:24px 32px;border:1.5px solid var(--white);border-radius:20px}
 .tour li.loading{display:block;border:0;padding:0}
-.tour .when{display:flex;align-items:baseline;gap:10px;min-width:0}
+.tour .when{display:flex;align-items:baseline;gap:10px;flex:none}
 .tour .md{font-family:var(--f-display);font-weight:900;font-size:clamp(44px,6.4vw,72px);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .tour .wd{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.06em}
 .tour .vol{display:block;color:var(--yellow);margin-bottom:6px}
@@ -74,7 +74,7 @@ section{padding-block:40px 72px}
 .tour .st.open{background:var(--yellow);color:var(--blue);border-color:var(--yellow)}
 .tour .st::after{content:"→"}
 .tour .st{justify-self:end;align-self:start;margin-top:2px}
-.tour .where{text-align:right;margin-left:auto}
+.tour .where{text-align:right;margin-left:auto;word-break:keep-all;overflow-wrap:anywhere}
 /* SCHEDULE 欄だけ薄ピンク */
 #schedule{background:var(--pink);color:var(--blue);padding-block:56px 72px;margin-top:8px}
 #schedule .tour li{border-color:var(--blue)}
@@ -299,7 +299,10 @@ footer a{text-decoration:none}
   .credits{font-size:15px;letter-spacing:.06em;columns:2;column-gap:20px}
   .credits .cr{flex-direction:column;gap:2px;padding:.5em 0}
   .credits .nm{width:auto;font-size:.75em}
-  .tour .place{font-size:15px}
+  .tour .place{font-size:14px}
+  .tour .time{font-size:12px}
+  .tour .md{font-size:clamp(32px,10vw,44px)}
+  .tour .wd{font-size:12px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
   .stage{height:220px}
   .stage img{height:175px}
